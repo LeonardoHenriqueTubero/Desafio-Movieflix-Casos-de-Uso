@@ -40,7 +40,7 @@ public class MovieController {
 
     @PreAuthorize("hasAnyRole('VISITOR', 'MEMBER')")
     @GetMapping(value = "/{movieId}/reviews")
-    public ResponseEntity<Page<ReviewDTO>> findByGenre(@PathVariable Long movieId, Pageable pageable) {
+    public ResponseEntity<Page<ReviewDTO>> searchALlMovieReviews(@PathVariable Long movieId, Pageable pageable) {
         Page<ReviewDTO> dtos = service.searchAllMovieReviews(movieId, pageable);
         return ResponseEntity.ok(dtos);
     }
